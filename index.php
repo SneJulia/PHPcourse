@@ -1,4 +1,4 @@
-?php
+<?php
 $temp = 25;
 $isSunny = true;
 if ($temp >= 0 && $temp <= 30 && $isSunny) {
@@ -7,5 +7,6 @@ if ($temp >= 0 && $temp <= 30 && $isSunny) {
     echo "The weather is bad.";
 }
 ?>
+
 
 
