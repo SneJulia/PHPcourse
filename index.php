@@ -1,12 +1,10 @@
 <?php
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $username = filter_input(INPUT_POST, 'username', FILTER_SANITIZE_SPECIAL_CHARS);
-    $email = filter_input(INPUT_POST, 'email', FILTER_VALIDATE_EMAIL);
-    if (empty($username)) {
-        echo "Username is required.";
-    }
-    if ($email === false) {
-        echo "Invalid email format.";
-    }
+// Установка cookie на 1 день
+setcookie("favorite_food", "pizza", time() + 86400, "/");
+// Чтение cookie
+if (isset($_COOKIE['favorite_food'])) {
+    echo "Buy some {$_COOKIE['favorite_food']}!";
 }
+// Удаление cookie (установка времени в прошлом)
+setcookie("favorite_food", "", time() - 3600, "/");
 ?>
