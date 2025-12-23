@@ -1,12 +1,17 @@
+<form action="index.php" method="post">
+    <input type="radio" name="credit_card" value="Visa"> Visa<br>
+    <input type="radio" name="credit_card" value="MasterCard"> MasterCard<br>
+    <input type="radio" name="credit_card" value="American Express"> American Express<br>
+    <input type="submit" name="confirm" value="Confirm">
+</form>
+
 <?php
-$capitals = array(
-    "USA" => "Washington D.C.",
-    "Japan" => "Kyoto",
-    "India" => "New Delhi"
-);
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $country = $_POST['country'];
-    $capital = $capitals[$country];
-    echo "The capital of {$country} is {$capital}.";
+if (isset($_POST['confirm'])) {
+    $credit_card = $_POST['credit_card'] ?? null;
+    if ($credit_card != null) {
+        echo "You selected {$credit_card}.";
+    } else {
+        echo "Please make a selection.";
+    }
 }
 ?>
